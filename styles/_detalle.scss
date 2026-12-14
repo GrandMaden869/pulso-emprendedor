@@ -1,0 +1,43 @@
+@use 'tokens' as *;
+
+dialog#detalle {
+  width: min(880px, 94vw); padding: 0; border: 0; border-radius: $radio-bloque;
+  background: $papel; color: $tinta;
+  &::backdrop { background: rgba(13, 31, 87, .55); }
+  &[open] { animation: abrir .2s ease-out; }
+}
+
+@keyframes abrir { from { opacity: 0; transform: translateY(12px); } }
+
+.detalle {
+  display: grid; grid-template-columns: 1fr 1.1fr;
+
+  &__imagen {
+    display: grid; place-items: center; background: var(--tono); color: $indigo; min-height: 320px;
+    .icono--grande { width: 55%; }
+  }
+  &__info { position: relative; padding: 2rem; }
+  h2 { font: 400 1.6rem/1.15 $fuente-titulo; margin-right: 2rem; }
+  &__cerrar {
+    position: absolute; right: 1rem; top: .8rem; border: 0; background: none;
+    font-size: 2rem; line-height: 1; color: $gris; cursor: pointer;
+  }
+  &__precio { font-size: 1.5rem; font-weight: 700; color: $indigo; }
+  &__acciones {
+    display: flex; gap: 1rem; align-items: end; margin-top: 1.2rem;
+    label { display: grid; font-size: .85rem; color: $gris; }
+    input { width: 5rem; padding: .6rem; border: 1.5px solid $linea; border-radius: $radio-campo; font: inherit; }
+  }
+
+  @media (max-width: 680px) {
+    grid-template-columns: 1fr;
+    &__imagen { min-height: 180px; }
+  }
+}
+
+.ficha {
+  display: grid; grid-template-columns: auto 1fr; gap: .35rem 1.2rem; margin: 1rem 0 0;
+  padding-top: 1rem; border-top: 1px solid $linea; font-size: .93rem;
+  dt { color: $gris; }
+  dd { margin: 0; font-weight: 500; }
+}

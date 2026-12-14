@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PULSO Emprendedor: tienda en línea para pequeños negocios de la Sabana de Bogotá">
+  <title>PULSO Emprendedor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <a class="saltar" href="#app">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <a class="marca" href="#/catalogo" aria-label="PULSO Emprendedor, ir al catálogo">
+      <span class="marca__nombre">PULSO</span>
+      <span class="marca__linea" data-pulso></span>
+    </a>
+
+    <form class="buscador" data-buscador role="search">
+      <label class="oculto" for="q">Buscar productos</label>
+      <input id="q" name="q" type="search" placeholder="Busca sala, nevera, cama…" autocomplete="off">
+    </form>
+
+    <nav class="menu" aria-label="Principal">
+      <a href="#/catalogo" data-ruta="catalogo">Catálogo</a>
+      <a href="#/panel" data-ruta="panel">Panel<span class="menu__extra"> emprendedor</span>
+        <span class="burbuja-contador" data-contador-avisos hidden>0</span></a>
+      <a class="menu__carrito" href="#/carrito" data-ruta="carrito">Carrito
+        <span class="burbuja-contador" data-contador-carrito hidden>0</span></a>
+    </nav>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <dialog id="detalle" aria-label="Detalle del producto"></dialog>
+  <div class="avisos" data-avisos aria-live="polite"></div>
+
+  <footer class="pie">
+    <p>PULSO Emprendedor, proyecto de Programación Orientada a Objetos. Pagos y WhatsApp simulados.</p>
+  </footer>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

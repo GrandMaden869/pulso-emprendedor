@@ -1,0 +1,46 @@
+@use 'tokens' as *;
+
+.formulario {
+  display: grid; gap: 1.5rem;
+
+  fieldset {
+    display: grid; gap: 1rem; margin: 0; padding: 1.4rem;
+    border: 0; border-radius: $radio-bloque; background: $papel;
+  }
+  legend { float: left; width: 100%; font-weight: 700; font-size: 1.05rem; margin-bottom: .2rem; }
+  label { display: grid; gap: .3rem; font-size: .9rem; color: $gris; }
+  input:not([type='radio']):not([type='checkbox']), select {
+    padding: .7rem .8rem; border: 1.5px solid $linea; border-radius: $radio-campo;
+    background: $papel; color: $tinta; font: 400 1rem $fuente-texto;
+    &:focus { border-color: $indigo; outline: none; }
+  }
+}
+
+.billeteras {
+  display: grid; grid-template-columns: 1fr 1fr; gap: .75rem;
+}
+
+.billetera {
+  position: relative; display: block !important; cursor: pointer;
+  input { position: absolute; opacity: 0; }
+  span {
+    display: block; padding: 1rem; border: 2px solid $linea; border-radius: 12px;
+    color: $tinta; font-weight: 700; font-size: 1.05rem; text-align: center;
+  }
+  input:checked + span { border-color: $indigo; background: #e7ecf8; color: $indigo; }
+  input:focus-visible + span { outline: 3px solid $rojo; outline-offset: 2px; }
+  &--nequi input:checked + span { border-color: #8a1b6f; background: #f6e8f2; color: #6d1458; }
+  &--daviplata input:checked + span { border-color: #c8102e; background: #fbe9ec; color: #a00d25; }
+}
+
+.interruptor {
+  display: flex !important; gap: .6rem; align-items: center; padding: .8rem 1rem;
+  border: 1.5px dashed $gris; border-radius: 12px; font-size: .9rem;
+  input { width: 1.1rem; height: 1.1rem; accent-color: $rojo; }
+}
+
+.alerta {
+  padding: 1rem 1.2rem; border-radius: 12px; border-left: 6px solid $rojo;
+  background: #fbe9e8; color: #5c0905;
+  p:last-child { margin: 0; }
+}

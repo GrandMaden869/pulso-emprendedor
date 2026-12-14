@@ -1,0 +1,31 @@
+// Paleta tomada de Credimadrid
+$indigo: #142e7b;
+$indigo-hondo: #0d1f57;
+$rojo: #9a0e08;
+$fondo: #eef1f8;
+$papel: #ffffff;
+$tinta: #1e2340;
+$gris: #5b6180;
+$linea: #d5dbea;
+$exito: #1d6b45;
+
+// Un tono por categoría para los bloques de producto
+$categorias: (
+  'salas': #dce4f7,
+  'comedores': #f1e2d0,
+  'combos': #e6def3,
+  'camas': #d9eee5,
+  'armarios': #ece5d3,
+  'electrodomesticos': #dfecf5,
+);
+
+$fuente-titulo: 'Archivo Black', 'Arial Black', sans-serif;
+$fuente-texto: 'DM Sans', system-ui, sans-serif;
+
+$radio-bloque: 18px;
+$radio-campo: 8px;
+$ancho-max: 1180px;
+
+@mixin pantalla-chica {
+  @media (max-width: 760px) { @content; }
+}

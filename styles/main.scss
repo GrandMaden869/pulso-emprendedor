@@ -1,0 +1,9 @@
+// Punto de entrada: npm run sass
+@use 'base';
+@use 'cabecera';
+@use 'catalogo';
+@use 'detalle';
+@use 'carrito';
+@use 'pago';
+@use 'comprobante';
+@use 'panel';

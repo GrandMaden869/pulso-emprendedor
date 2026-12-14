@@ -1,0 +1,65 @@
+@use 'tokens' as *;
+
+.cabecera {
+  position: sticky; top: 0; z-index: 10;
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 2rem;
+  padding: .9rem clamp(1rem, 4vw, 3rem);
+  background: $indigo; color: $papel;
+
+  @include pantalla-chica {
+    grid-template-columns: 1fr auto; gap: .75rem;
+    .buscador { grid-column: 1 / -1; grid-row: 2; }
+  }
+}
+
+.marca {
+  display: flex; align-items: center; gap: .6rem;
+  color: $papel; text-decoration: none;
+  &__nombre { font: 400 1.6rem/1 $fuente-titulo; letter-spacing: .02em; }
+  &__linea { width: 92px; height: 28px; }
+}
+
+// El latido: la única animación que no pidió el usuario directamente
+.pulso {
+  width: 100%; height: 100%; overflow: visible;
+  path { fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  &__base { stroke: rgba(255, 255, 255, .25); }
+  &__latido { stroke: #ff6b5e; stroke-dasharray: 260; stroke-dashoffset: 0; }
+  &--late .pulso__latido { animation: latido .9s ease-out; }
+}
+
+@keyframes latido {
+  0% { stroke-dashoffset: 260; stroke: $papel; }
+  60% { stroke-dashoffset: 0; }
+  100% { stroke: #ff6b5e; }
+}
+
+.buscador input {
+  width: 100%; max-width: 460px; padding: .65rem 1rem;
+  border: 0; border-radius: 999px; background: rgba(255, 255, 255, .12);
+  color: $papel; font: 400 1rem $fuente-texto;
+  &::placeholder { color: rgba(255, 255, 255, .65); }
+  &:focus { background: $papel; color: $tinta; outline: none; }
+}
+
+.menu {
+  display: flex; gap: 1.4rem; align-items: center;
+  a {
+    position: relative; color: $papel; text-decoration: none; font-weight: 500;
+    padding: .3rem 0; border-bottom: 2px solid transparent;
+    &[aria-current] { border-bottom-color: $papel; }
+  }
+  &__carrito { font-weight: 700 !important; }
+
+  @include pantalla-chica {
+    gap: .9rem; font-size: .9rem;
+    a[data-ruta='catalogo'], .menu__extra { display: none; }
+  }
+}
+
+.burbuja-contador {
+  display: inline-grid; place-items: center; min-width: 1.35rem; height: 1.35rem;
+  margin-left: .25rem; padding: 0 .3rem; border-radius: 999px;
+  background: $rojo; color: $papel; font-size: .75rem; font-weight: 700;
+  &[hidden] { display: none; }
+}

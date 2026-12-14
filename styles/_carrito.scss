@@ -1,0 +1,43 @@
+@use 'tokens' as *;
+
+.carrito {
+  grid-template-columns: 1fr 340px; align-items: start;
+  h1 { grid-column: 1 / -1; }
+  @include pantalla-chica { grid-template-columns: 1fr; }
+
+  &__lista { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+}
+
+.linea {
+  display: grid; grid-template-columns: 64px 1fr auto auto auto; gap: 1rem; align-items: center;
+  padding: .75rem 1rem .75rem .75rem; background: $papel; border-radius: 12px;
+  h3 { font-size: 1rem; margin: 0; }
+  p { margin: 0; }
+
+  &__icono {
+    display: grid; place-items: center; width: 64px; height: 64px; border-radius: 10px;
+    background: var(--tono); color: $indigo;
+    .icono { width: 70%; }
+  }
+  &__subtotal { font-weight: 700; min-width: 7.5rem; text-align: right; }
+
+  @include pantalla-chica {
+    grid-template-columns: 56px 1fr auto;
+    .linea__subtotal { grid-column: 2; text-align: left; }
+  }
+}
+
+.contador {
+  display: inline-flex; align-items: center; border: 1.5px solid $linea; border-radius: 999px;
+  button { width: 2rem; height: 2rem; border: 0; background: none; font-size: 1.1rem; cursor: pointer; color: $indigo; }
+  output { min-width: 1.6rem; text-align: center; font-weight: 700; }
+}
+
+.resumen {
+  position: sticky; top: 6rem; display: grid; gap: 1rem;
+  padding: 1.5rem; background: $papel; border-radius: $radio-bloque; border-top: 6px solid $indigo;
+  dl { display: grid; grid-template-columns: 1fr auto; gap: .5rem; margin: 0; }
+  dd { margin: 0; text-align: right; }
+  &__total { font-weight: 700; font-size: 1.15rem; padding-top: .6rem; border-top: 1px solid $linea; }
+  .enlace { justify-self: center; }
+}

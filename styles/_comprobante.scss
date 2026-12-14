@@ -1,0 +1,21 @@
+@use 'tokens' as *;
+
+.comprobante {
+  background: $papel; border-radius: $radio-bloque; overflow: hidden;
+
+  &__cabeza {
+    padding: 1.6rem 1.8rem; background: $exito; color: $papel;
+    p { margin: 0; opacity: .9; }
+    p:first-child { font-weight: 700; }
+    h1 { margin: .3rem 0; }
+  }
+
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  th, td { padding: .7rem 1.8rem; text-align: left; border-bottom: 1px solid $linea; }
+  th { color: $gris; font-weight: 500; }
+  td:last-child, th:last-child { text-align: right; }
+  &__total td { font-weight: 700; font-size: 1.1rem; border-bottom: 0; }
+  &__nota { margin: 0; padding: 1.2rem 1.8rem; background: #eaf4ee; color: #174f34; }
+}
+
+.acciones { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }

@@ -1,0 +1,66 @@
+@use 'tokens' as *;
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: $fondo;
+  color: $tinta;
+  font: 400 1rem/1.55 $fuente-texto;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { margin: 0 0 .5rem; line-height: 1.15; }
+h1 { font: 400 clamp(1.9rem, 4vw, 2.8rem)/1.08 $fuente-titulo; letter-spacing: -.01em; }
+h2 { font-size: 1.15rem; font-weight: 700; }
+p { margin: 0 0 .75rem; }
+a { color: $indigo; }
+
+main { max-width: $ancho-max; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+main:focus { outline: none; }
+
+:focus-visible { outline: 3px solid $rojo; outline-offset: 2px; }
+
+.oculto {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+.saltar {
+  position: absolute; left: 1rem; top: -3rem; z-index: 20;
+  background: $papel; padding: .5rem 1rem; border-radius: $radio-campo;
+  &:focus { top: 1rem; }
+}
+
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  padding: .75rem 1.4rem; border: 2px solid $indigo; border-radius: 999px;
+  background: $indigo; color: $papel; font: 700 .95rem $fuente-texto;
+  text-decoration: none; cursor: pointer;
+  &:hover { background: $indigo-hondo; border-color: $indigo-hondo; }
+  &:disabled { opacity: .45; cursor: not-allowed; }
+  &--linea { background: transparent; color: $indigo; &:hover { color: $papel; } }
+  &--ancho { width: 100%; }
+}
+
+.enlace {
+  background: none; border: 0; padding: 0; color: $indigo; font: inherit;
+  text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+
+.pagina { display: grid; gap: 1.5rem; }
+.pagina--angosta { max-width: 640px; margin: 0 auto; }
+
+.vacio { text-align: center; padding: 3rem 1rem; display: grid; justify-items: center; gap: .5rem; }
+.vacio__texto { color: $gris; }
+
+.pie {
+  border-top: 1px solid $linea; color: $gris; font-size: .85rem;
+  padding: 1.5rem; text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

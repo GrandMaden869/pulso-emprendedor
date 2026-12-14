@@ -1,0 +1,55 @@
+@use 'tokens' as *;
+
+.panel {
+  &__cabeza p { color: $gris; }
+  &__columnas {
+    display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.5rem; align-items: start;
+    > section { padding: 1.4rem; background: $papel; border-radius: $radio-bloque; }
+    @include pantalla-chica { grid-template-columns: 1fr; }
+  }
+}
+
+.cifras {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 0;
+  border-top: 2px solid $tinta; border-bottom: 2px solid $tinta;
+  div { padding: 1rem 1.2rem; }
+  div + div { border-left: 1px solid $linea; }
+  dt { color: $gris; font-size: .9rem; }
+  dd { margin: 0; font: 400 1.7rem $fuente-titulo; color: $indigo; }
+  @include pantalla-chica { grid-template-columns: 1fr; div + div { border-left: 0; border-top: 1px solid $linea; } }
+}
+
+// Las notificaciones se ven como mensajes de WhatsApp
+.chat {
+  list-style: none; margin: 0; padding: 1rem; display: grid; gap: .8rem;
+  background: #e9e3d9; border-radius: 12px;
+}
+
+.burbuja {
+  justify-self: start; max-width: 92%; padding: .7rem .9rem .5rem;
+  background: #dcf5c9; border-radius: 4px 12px 12px 12px;
+  pre { margin: 0; font: 400 .92rem/1.45 $fuente-texto; white-space: pre-wrap; }
+  &__pie {
+    display: flex; gap: 1rem; justify-content: space-between; margin: .4rem 0 0;
+    font-size: .78rem; color: #3f5a33;
+  }
+}
+
+.stock {
+  list-style: none; margin: 0; padding: 0;
+  li { display: flex; justify-content: space-between; gap: 1rem; padding: .6rem 0; border-bottom: 1px solid $linea; }
+  strong { color: $rojo; white-space: nowrap; }
+}
+
+.avisos {
+  position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 30; display: grid; gap: .5rem;
+}
+
+.aviso {
+  padding: .8rem 1.1rem; border-radius: 10px; background: $tinta; color: $papel;
+  box-shadow: 0 8px 24px rgba(30, 35, 64, .25); animation: entrar .25s ease-out;
+  p { margin: 0; }
+  &--error { background: $rojo; }
+}
+
+@keyframes entrar { from { opacity: 0; transform: translateY(8px); } }

@@ -1,0 +1,66 @@
+@use 'sass:map';
+@use 'tokens' as *;
+
+// Cada categoría pinta su bloque con su propio tono
+@each $nombre, $tono in $categorias {
+  .producto--#{$nombre} { --tono: #{$tono}; }
+}
+
+.tienda {
+  display: grid; grid-template-columns: 1.6fr 1fr; gap: 2.5rem; align-items: end;
+  padding-bottom: 2rem; margin-bottom: 1.5rem; border-bottom: 2px solid $tinta;
+
+  &__sello { color: $rojo; font-weight: 700; margin-bottom: 1rem; }
+  &__texto h1 { max-width: 16ch; }
+  &__texto > p:last-child { max-width: 52ch; color: $gris; font-size: 1.1rem; }
+
+  &__datos {
+    list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem;
+    li { padding-left: 1rem; border-left: 3px solid $indigo; }
+  }
+  &__wa {
+    display: flex; gap: .5rem; align-items: center; border-left-color: $exito !important;
+    svg { width: 22px; height: 22px; color: $exito; }
+  }
+
+  @include pantalla-chica { grid-template-columns: 1fr; gap: 1.5rem; }
+}
+
+.filtros {
+  display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem;
+}
+
+.filtro {
+  padding: .45rem 1rem; border: 1.5px solid $linea; border-radius: 999px;
+  background: $papel; color: $tinta; font: 500 .92rem $fuente-texto; cursor: pointer;
+  &:hover { border-color: $indigo; }
+  &--activo { background: $tinta; border-color: $tinta; color: $papel; }
+}
+
+.resultados { color: $gris; font-size: .92rem; }
+
+.grilla {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 2rem 1.5rem;
+}
+
+.producto {
+  display: flex; flex-direction: column; gap: .8rem;
+
+  &__imagen {
+    position: relative; display: grid; place-items: center; aspect-ratio: 5 / 4;
+    border: 0; border-radius: $radio-bloque; background: var(--tono); color: $indigo; cursor: zoom-in;
+    .icono { width: 46%; transition: transform .25s ease; }
+    &:hover .icono { transform: scale(1.06); }
+  }
+  &__stock {
+    position: absolute; left: .8rem; top: .8rem; padding: .2rem .6rem; border-radius: 6px;
+    background: $rojo; color: $papel; font-size: .8rem; font-weight: 700;
+  }
+  &__info { flex: 1; }
+  &__tipo { color: $gris; font-size: .85rem; margin-bottom: .2rem; }
+  &__nombre { font-size: 1.08rem; margin-bottom: .2rem; }
+  &__precio { font-size: 1.25rem; font-weight: 700; color: $indigo; margin: 0; }
+}
+
+.boton--agregar { align-self: flex-start; padding: .55rem 1.1rem; }
